@@ -1,0 +1,61 @@
+{
+  "name": "iwindplus-web-mgt",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve --mode dev",
+    "serve:sit": "vue-cli-service serve --mode sit",
+    "serve:uat": "vue-cli-service serve --mode uat",
+    "serve:pet": "vue-cli-service serve --mode pet",
+    "serve:prd": "vue-cli-service serve --mode prd",
+    "build:dev": "vue-cli-service build --mode dev",
+    "build:sit": "vue-cli-service build --mode sit",
+    "build:uat": "vue-cli-service build --mode uat",
+    "build:pet": "vue-cli-service build --mode pet",
+    "build:prd": "vue-cli-service build --mode prd"
+  },
+  "dependencies": {
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.9",
+    "@codemirror/lang-javascript": "^6.2.4",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-yaml": "^6.1.2",
+    "@codemirror/language": "^6.11.2",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.38.1",
+    "@lezer/highlight": "^1.2.1",
+    "axios": "^1.9.0",
+    "clipboard": "^2.0.11",
+    "codemirror": "^6.0.2",
+    "core-js": "^3.8.3",
+    "crypto-js": "^4.2.0",
+    "date-fns": "^4.1.0",
+    "element-plus": "1.0.2-beta.54",
+    "encryptlong": "^3.1.4",
+    "img-compressor": "^0.0.2",
+    "screenfull": "^6.0.2",
+    "vue": "^3.2.13",
+    "vue-codemirror": "^6.1.1",
+    "vue-cropperjs": "^5.0.0",
+    "vue-i18n": "^11.1.3",
+    "vue-loader-v16": "^16.0.0-beta.5.4",
+    "vue-router": "^4.5.1",
+    "vue-schart": "^2.0.0",
+    "vue3-cropperjs": "^1.1.1",
+    "vuex": "next",
+    "webpack": "^5.99.9"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.12.16",
+    "@vue/cli-plugin-babel": "~5.0.0",
+    "@vue/cli-plugin-eslint": "~5.0.0",
+    "@vue/cli-service": "~5.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+}

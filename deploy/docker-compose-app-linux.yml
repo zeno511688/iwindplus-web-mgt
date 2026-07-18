@@ -1,0 +1,24 @@
+networks:
+  app:
+    external: true
+    name: iwindplus-app
+services:
+  iwindplus-web-mgt:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: iwindplus-web-mgt:latest
+    hostname: iwindplus-web-mgt
+    restart: always
+    privileged: true
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 128M
+    ports:
+      - "80:80"
+    networks:
+      - app
+    volumes:
+      - /usr/share/zoneinfo/Asia/Shanghai:/etc/localtime

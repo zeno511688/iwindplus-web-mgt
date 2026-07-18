@@ -1,0 +1,78 @@
+<template>
+  <div class="container">
+    <el-form ref="form" :model="form" :rules="rules" label-width="210px">
+      <el-form-item label="手机：">
+        <div v-text="form.mobile"></div>
+      </el-form-item>
+      <el-form-item label="跟踪号：">
+        <div v-text="form.bizTraceId"></div>
+      </el-form-item>
+      <el-form-item label="平台类型：">
+        <div v-text="form.platformName"></div>
+      </el-form-item>
+      <el-form-item label="系统名称：">
+        <div v-text="form.osName"></div>
+      </el-form-item>
+      <el-form-item label="浏览器：">
+        <div v-text="form.browserName"></div>
+      </el-form-item>
+      <el-form-item label="IP：">
+        <div v-text="form.ip"></div>
+      </el-form-item>
+      <el-form-item label="所在省份：">
+        <div v-text="form.province"></div>
+      </el-form-item>
+      <el-form-item label="所在城市：">
+        <div v-text="form.city"></div>
+      </el-form-item>
+      <el-form-item label="模块名称：">
+        <div v-text="form.moduleName"></div>
+      </el-form-item>
+      <el-form-item label="模块描述：">
+        <div v-text="form.moduleDesc"></div>
+      </el-form-item>
+      <el-form-item label="备注：">
+        <div v-text="form.remark"></div>
+      </el-form-item>
+      <el-form-item label="创建时间：">
+        <div v-text="form.createdTime"></div>
+      </el-form-item>
+      <el-form-item label="更新时间：">
+        <div v-text="form.modifiedTime"></div>
+      </el-form-item>
+
+      <el-form-item>
+        <el-button size="small" @click="goBack">取消</el-button>
+      </el-form-item>
+    </el-form>
+  </div>
+</template>
+<script>
+
+import {loginLogDetailApi} from "../../api/log/loginLog";
+
+export default {
+  data() {
+    return {
+      form: {},
+    };
+  },
+  methods: {
+    // 编辑操作
+    getDetail(id) {
+      loginLogDetailApi({id}).then((res) => {
+        this.form = res?.bizData;
+      });
+    },
+    goBack() {
+      this.$router.goPage({
+        path: "/login/log/page",
+      });
+    },
+  },
+  created() {
+    const {id} = this.$route.query;
+    this.getDetail(id);
+  },
+};
+</script>
