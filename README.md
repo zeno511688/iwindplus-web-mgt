@@ -26,4 +26,4 @@ npm run build:prd
 
 测试账号密码：admin/123456
 
-https://github.com/zeno511688/iwindplus.git
+对应后端代码：https://github.com/zeno511688/iwindplus.git
