@@ -26,4 +26,4 @@ npm run build:prd
 
 测试账号密码：admin/123456
 
-参考：https://nmgwap.gitee.io/vueproject/#/system/Module
+https://github.com/zeno511688/iwindplus.git
