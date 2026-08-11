@@ -12,7 +12,7 @@
           </div>
           <div class="user-info-list">
             登录时间：
-            <span>{{ loginInfo.createdTime }}</span>
+            <span>{{ $dateFormat.formatTime(loginInfo.createdTimestamp) }}</span>
           </div>
           <div class="user-info-list">
             登录IP：
@@ -153,7 +153,7 @@ const userInfoObj = {
 };
 
 const loginInfoObj = {
-  createdTime: "",
+  createdTimestamp: "",
   ip: "",
   province: "",
   city: "",

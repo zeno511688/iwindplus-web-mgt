@@ -66,7 +66,16 @@
         <el-table-column prop="executeTime" label="执行时间（ms）"></el-table-column>
         <el-table-column prop="ip" label="IP"></el-table-column>
         <el-table-column prop="mobile" label="手机"></el-table-column>
-        <el-table-column prop="createdTime" label="创建时间"></el-table-column>
+        <el-table-column label="创建时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.createdTimestamp) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="更新时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.modifiedTimestamp) }}
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="180" align="center">
           <template #default="scope">
             <el-button

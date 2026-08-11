@@ -58,8 +58,16 @@
         <el-table-column prop="name" label="任务名称"></el-table-column>
         <el-table-column prop="modelName" label="模型名称"></el-table-column>
         <el-table-column prop="modelCode" label="模型编码"></el-table-column>
-        <el-table-column prop="createdTime" label="创建时间"></el-table-column>
-        <el-table-column prop="modifiedTime" label="更新时间"></el-table-column>
+        <el-table-column label="创建时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.createdTimestamp) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="更新时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.modifiedTimestamp) }}
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="180" align="center">
           <template #default="scope">
             <el-button

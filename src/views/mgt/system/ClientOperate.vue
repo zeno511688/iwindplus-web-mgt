@@ -15,8 +15,7 @@
               type="datetime"
               placeholder="选择日期时间"
               clearable
-              format="YYYY-MM-DD HH:mm:ss"
-              value-format="YYYY-MM-DD HH:mm:ss">
+              format="YYYY-MM-DD HH:mm:ss">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="授权类型" prop="authorizedGrantType">
@@ -299,6 +298,9 @@ export default {
       } else {
         clientDetailApi({id}).then((res) => {
           const data = deepCopy(res?.bizData);
+          if (data.clientSecretExpiresAt) {
+            data.clientSecretExpiresAt = new Date(Number(data.clientSecretExpiresAt));
+          }
           const {redirectUri, scope} = data;
           data.redirectUri = redirectUri;
           data.scope = scope;
@@ -313,6 +315,9 @@ export default {
         if (valid) {
           const data = createObjectBase(this.form, Object.keys(obj));
           const {id} = data;
+          if (data.clientSecretExpiresAt) {
+            data.clientSecretExpiresAt = new Date(data.clientSecretExpiresAt).getTime();
+          }
           // 过滤空值
           data.redirectUri = data.redirectUri.filter((item) => item);
           data.logoutRedirectUri = data.logoutRedirectUri.filter((item) => item);

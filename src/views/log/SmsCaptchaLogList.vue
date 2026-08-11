@@ -49,7 +49,16 @@
           </template>
         </el-table-column>
         <el-table-column prop="useTime" label="使用时间"></el-table-column>
-        <el-table-column prop="createdTime" label="创建时间"></el-table-column>
+        <el-table-column label="创建时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.createdTimestamp) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="更新时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.modifiedTimestamp) }}
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="180" align="center">
           <template #default="scope">
             <el-button
@@ -95,10 +104,10 @@
           <div v-text="form.useTime"></div>
         </el-form-item>
         <el-form-item label="创建时间：">
-          <div v-text="form.createdTime"></div>
+          <div v-text="$dateFormat.formatTime(form.createdTimestamp)"></div>
         </el-form-item>
         <el-form-item label="更新时间：">
-          <div v-text="form.modifiedTime"></div>
+          <div v-text="$dateFormat.formatTime(form.modifiedTimestamp)"></div>
         </el-form-item>
       </el-form>
       <template #footer>

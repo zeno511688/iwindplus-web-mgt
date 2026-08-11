@@ -33,11 +33,12 @@
       <el-form-item label="发送次数：">
         <div v-text="form.sendCount"></div>
       </el-form-item>
+
       <el-form-item label="创建时间：">
-        <div v-text="form.createdTime"></div>
+        <div v-text="$dateFormat.formatTime(form.createdTimestamp)"></div>
       </el-form-item>
       <el-form-item label="更新时间：">
-        <div v-text="form.modifiedTime"></div>
+        <div v-text="$dateFormat.formatTime(form.modifiedTimestamp)"></div>
       </el-form-item>
 
       <el-form-item>

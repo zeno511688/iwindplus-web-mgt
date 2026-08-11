@@ -85,8 +85,16 @@
         ></el-table-column>
         <el-table-column prop="clientId" label="客户端id"></el-table-column>
         <el-table-column prop="clientName" label="客户端名称"></el-table-column>
-        <el-table-column prop="clientIdIssuedAt" label="签发时间"></el-table-column>
-        <el-table-column prop="clientSecretExpiresAt" label="密钥过期时间"></el-table-column>
+        <el-table-column label="签发时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.clientIdIssuedAt) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="密钥过期时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.clientSecretExpiresAt) }}
+          </template>
+        </el-table-column>
         <el-table-column label="状态" align="center">
           <template #default="scope">
             <el-tag
@@ -101,8 +109,16 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="createdTime" label="创建时间"></el-table-column>
-        <el-table-column prop="modifiedTime" label="更新时间"></el-table-column>
+        <el-table-column label="创建时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.createdTimestamp) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="更新时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.modifiedTimestamp) }}
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="200" align="center">
           <template #default="scope">
             <el-button

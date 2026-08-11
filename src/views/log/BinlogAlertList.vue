@@ -42,7 +42,16 @@
         <el-table-column prop="dataId" label="数据主键"></el-table-column>
         <el-table-column prop="file" label="文件名"></el-table-column>
         <el-table-column prop="actionType" label="操作类型"></el-table-column>
-        <el-table-column prop="createdTime" label="创建时间"></el-table-column>
+        <el-table-column label="创建时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.createdTimestamp) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="更新时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.modifiedTimestamp) }}
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="180" align="center">
           <template #default="scope">
             <el-button
