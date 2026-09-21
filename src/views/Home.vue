@@ -278,10 +278,10 @@ import store from "@/store";
 import vTags from "../components/Tags.vue";
 import screenfull from "screenfull";
 import {deepCopy, logoutClear} from "../utils";
-import {logoutApi} from "../api/mgt/power/auth";
-import {userEditChangeOrgApi, userEditPasswordApi, userGetUserInfoApi,} from "../api/mgt/power/user";
-import {orgListByUserIdApi} from "../api/mgt/power/org";
-import {menuListByUserId} from "../api/mgt/power/menu";
+import {logoutApi} from "../api/mgt/upms/auth";
+import {userEditChangeOrgApi, userEditPasswordApi, userGetUserInfoApi,} from "../api/mgt/upms/user";
+import {orgListByUserIdApi} from "../api/mgt/upms/org";
+import {menuListByUserId} from "../api/mgt/upms/menu";
 
 import websocket from '@/utils/websocket';
 

@@ -44,14 +44,12 @@
 </template>
 
 <script>
-import {thirdBindGrantEditUserApi} from "../api/mgt/system/thirdBindGrant";
-import {getAccessTokenApi} from "../api/mgt/power/auth";
-import {smsSendCaptchaApi} from "../api/setup/sms";
+import {userExtendBindGrantEditUserApi} from "../api/mgt/upms/userExtendBindGrant";
+import {getAccessTokenApi} from "../api/mgt/upms/auth";
+import {smsSendCaptchaApi} from "../api/integr/sms";
 
 const clientId = process.env.VUE_APP_CLIENT_ID;
 const clientSecret = process.env.VUE_APP_CLIENT_SECRET;
-const smsTplCode = process.env.VUE_APP_SMS_TPL_CODE;
-const mgtOssTplCode = process.env.VUE_APP_MGT_OSS_TPL_CODE;
 export default {
   data() {
     return {
@@ -67,8 +65,6 @@ export default {
       },
       param: {
         code: "",
-        smsTplCode: smsTplCode,
-        ossTplCode: mgtOssTplCode,
         mobile: "",
         captcha: "",
         nickName: "",
@@ -87,7 +83,10 @@ export default {
     };
   },
   created() {
-    const {code, bindFlag, nickName, avatar} = this.$route.query;
+    const {state} = this.$route.query;
+    // base64 解码 state 并转为对象
+    const stateObj = JSON.parse(decodeURIComponent(escape(atob(state))));
+    const {code, bindFlag, nickName, avatar} = stateObj;
     this.loginParam.code = code;
     this.param.code = code;
     this.param.nickName = nickName;
@@ -108,7 +107,7 @@ export default {
     submitForm() {
       this.$refs.login.validate((valid) => {
         if (valid) {
-          thirdBindGrantEditUserApi(this.param).then((res) => {
+          userExtendBindGrantEditUserApi(this.param).then((res) => {
             this.loginForm();
           });
         } else {
@@ -118,7 +117,6 @@ export default {
     },
     getCode() {
       smsSendCaptchaApi({
-        tplCode: smsTplCode,
         mobile: this.param.mobile,
       });
       const TIME_COUNT = 60;

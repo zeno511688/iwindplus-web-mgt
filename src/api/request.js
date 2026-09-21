@@ -26,8 +26,8 @@ const responsePrivateKey = process.env.VUE_APP_RESPONSE_PRIVATE_KEY;
 
 const whiteList = [
     '/api/auth/oauth2/token',
-    '/admin/setup/sms/sendCaptcha',
-    '/admin/setup/wechat/getWechatMpQrCode',
+    '/admin/integr/sms/sendCaptcha',
+    '/admin/integr/wechat/getWechatMpQrCode',
     '/admin/mgt/thirdBindGrant/editUser',
     '/admin/mgt/user/saveBySms'
 ];
@@ -103,7 +103,7 @@ service.interceptors.response.use(
         }
 
         // 无效 token → 刷新后再重试
-        if (data?.bizCode === 'invalid_access_token' && !response.config._retry) {
+        if ((data?.bizCode === 'invalid_access_token' || data?.bizCode === 'token_not_exist') && !response.config._retry) {
             return doRequest(response.config);
         }
 

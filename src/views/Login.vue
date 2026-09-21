@@ -235,20 +235,17 @@
 </template>
 
 <script>
-import {getAccessTokenApi} from "../api/mgt/power/auth";
-import {smsSendCaptchaApi} from "../api/setup/sms";
-import {mailSendCaptchaApi} from "../api/setup/mail";
-import {getWechatMpQrCodeApi} from "../api/setup/wechat";
-import {userSaveBySmsApi} from "../api/mgt/power/user";
+import {getAccessTokenApi} from "../api/mgt/upms/auth";
+import {smsSendCaptchaApi} from "../api/integr/sms";
+import {mailSendCaptchaApi} from "../api/integr/mail";
+import {getWechatMpQrCodeApi} from "../api/integr/wechat";
+import {userSaveBySmsApi} from "../api/mgt/upms/user";
 
 import {ElMessage} from "element-plus";
 import {toFormData} from "axios";
 
 const clientId = process.env.VUE_APP_CLIENT_ID;
 const clientSecret = process.env.VUE_APP_CLIENT_SECRET;
-const smsTplCode = process.env.VUE_APP_SMS_TPL_CODE;
-const mailTplCode = process.env.VUE_APP_MAIL_TPL_CODE;
-const wechatMpCode = process.env.VUE_APP_WECHAT_MP_CODE;
 export default {
   data() {
     return {
@@ -268,7 +265,6 @@ export default {
         grant_type: "password",
       },
       mobileParam: {
-        code: smsTplCode,
         mobile: "",
         captcha: "",
         client_id: clientId,
@@ -276,19 +272,14 @@ export default {
         grant_type: "sms_code",
       },
       mailParam: {
-        code: mailTplCode,
         mail: "",
         captcha: "",
         client_id: clientId,
         client_secret: clientSecret,
         grant_type: "mail_code",
       },
-      wxParam: {
-        wechatMpCode: wechatMpCode,
-      },
       registerVisible: false,
       registerForm: {
-        code: smsTplCode,
         mobile: "",
         captcha: ""
       },
@@ -326,7 +317,7 @@ export default {
       }
     },
     setWxerwma() {
-      getWechatMpQrCodeApi({state: this.wxParam.wechatMpCode}).then((res) => {
+      getWechatMpQrCodeApi().then((res) => {
         this.wechatQrcode = res?.bizData;
       });
     },
@@ -401,7 +392,6 @@ export default {
         });
       }
       smsSendCaptchaApi({
-        tplCode: smsTplCode,
         mobile: mobile,
       }).then(() => {
       });
@@ -428,7 +418,6 @@ export default {
         });
       }
       mailSendCaptchaApi({
-        tplCode: mailTplCode,
         mail: mail,
       }).then(() => {
       });

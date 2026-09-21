@@ -139,7 +139,7 @@
 
 <script>
 import Schart from "vue-schart";
-import {userGetUserInfoApi} from "../api/mgt/power/user";
+import {userGetUserInfoApi} from "../api/mgt/upms/user";
 import {loginLogGetLoginInfoApi} from "../api/log/loginLog";
 
 import {deepCopy} from "../utils/index";

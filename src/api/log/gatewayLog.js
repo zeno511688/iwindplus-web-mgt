@@ -1,13 +1,13 @@
 import request from '@/api/request';
 
 /**
- * 分页
+ * 分页（search after方式）
  * @param {*} query 参数
  * @returns 返回Promise对象
  */
-export const gatewayLogPageApi = query => {
+export const gatewayLogPageByAfterApi = query => {
     return request({
-        url: '/admin/log/gateway/log/page',
+        url: '/admin/log/gateway/log/pageByAfter',
         method: 'get',
         params: query,
         isLoading: true

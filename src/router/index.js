@@ -35,13 +35,13 @@ const routes = [
                 meta: {
                     title: '系统管理'
                 },
-                component: () => import("../views/mgt/power/SystemList.vue")
+                component: () => import("../views/mgt/upms/SystemList.vue")
             }, {
                 path: "/system/operate",
                 meta: {
                     title: '系统操作'
                 },
-                component: () => import("../views/mgt/power/SystemOperate.vue")
+                component: () => import("../views/mgt/upms/SystemOperate.vue")
             }, {
                 path: "/client/page",
                 meta: {
@@ -54,30 +54,6 @@ const routes = [
                     title: '客户端操作'
                 },
                 component: () => import("../views/mgt/system/ClientOperate.vue")
-            }, {
-                path: "/server/page",
-                meta: {
-                    title: '服务管理'
-                },
-                component: () => import("../views/mgt/system/ServerList.vue")
-            }, {
-                path: "/server/operate",
-                meta: {
-                    title: '服务操作'
-                },
-                component: () => import("../views/mgt/system/ServerOperate.vue")
-            }, {
-                path: "/serverApi/page",
-                meta: {
-                    title: '服务API管理'
-                },
-                component: () => import("../views/mgt/system/ServerApiList.vue")
-            }, {
-                path: "/serverApi/operate",
-                meta: {
-                    title: '服务API操作'
-                },
-                component: () => import("../views/mgt/system/ServerApiOperate.vue")
             }, {
                 path: "/i18nProject/page",
                 meta: {
@@ -151,209 +127,137 @@ const routes = [
                 },
                 component: () => import("../views/mgt/system/AppCertOperate.vue")
             }, {
-                path: "/thirdBindGrant/page",
+                path: "/userExtendBindGrant/page",
                 meta: {
-                    title: '第三方授权管理'
+                    title: '绑定授权管理'
                 },
-                component: () => import("../views/mgt/system/ThirdBindGrantList.vue")
+                component: () => import("../views/mgt/system/UserExtendBindGrantList.vue")
             }, {
-                path: "/thirdBindGrant/detail",
+                path: "/user/extendBindGrant/detail",
                 meta: {
-                    title: '第三方授权管理详情'
+                    title: '绑定授权管理详情'
                 },
-                component: () => import("../views/mgt/system/ThirdBindGrantDetail.vue")
+                component: () => import("../views/mgt/system/UserExtendBindGrantDetail.vue")
             }, {
                 path: "/user/page",
                 meta: {
                     title: '用户管理'
                 },
-                component: () => import("../views/mgt/power/UserList.vue")
+                component: () => import("../views/mgt/upms/UserList.vue")
             }, {
                 path: "/user/operate",
                 meta: {
                     title: '用户操作'
                 },
-                component: () => import("../views/mgt/power/UserOperate.vue")
+                component: () => import("../views/mgt/upms/UserOperate.vue")
             }, {
                 path: "/user/extendYubikey",
                 meta: {
                     title: 'yubikey'
                 },
-                component: () => import("../views/mgt/power/UserExtendYubikeyList.vue")
+                component: () => import("../views/mgt/upms/UserExtendYubikeyList.vue")
             }, {
                 path: "/user/extendYubikey/operate",
                 meta: {
                     title: 'yubikey'
                 },
-                component: () => import("../views/mgt/power/UserExtendYubikeyOperate.vue")
+                component: () => import("../views/mgt/upms/UserExtendYubikeyOperate.vue")
             }, {
                 path: "/role/page",
                 meta: {
                     title: '角色管理'
                 },
-                component: () => import("../views/mgt/power/RoleList.vue")
+                component: () => import("../views/mgt/upms/RoleList.vue")
             }, {
                 path: "/role/operate",
                 meta: {
                     title: '角色操作'
                 },
-                component: () => import("../views/mgt/power/RoleOperate.vue")
+                component: () => import("../views/mgt/upms/RoleOperate.vue")
             }, {
                 path: "/menu/list",
                 meta: {
                     title: '菜单管理'
                 },
-                component: () => import("../views/mgt/power/MenuList.vue")
+                component: () => import("../views/mgt/upms/MenuList.vue")
             }, {
                 path: "/resource/page",
                 meta: {
                     title: '资源管理'
                 },
-                component: () => import("../views/mgt/power/ResourceList.vue")
+                component: () => import("../views/mgt/upms/ResourceList.vue")
             }, {
                 path: "/department/list",
                 meta: {
                     title: '部门管理'
                 },
-                component: () => import("../views/mgt/power/DepartmentList.vue")
+                component: () => import("../views/mgt/upms/DepartmentList.vue")
             }, {
                 path: "/position/page",
                 meta: {
                     title: '职位管理'
                 },
-                component: () => import("../views/mgt/power/PositionList.vue")
+                component: () => import("../views/mgt/upms/PositionList.vue")
             }, {
                 path: "/userGroup/page",
                 meta: {
                     title: '用户组'
                 },
-                component: () => import("../views/mgt/power/UserGroupList.vue")
+                component: () => import("../views/mgt/upms/UserGroupList.vue")
             }, {
                 path: "/userGroup/operate",
                 meta: {
                     title: '用户组操作'
                 },
-                component: () => import("../views/mgt/power/UserGroupOperate.vue")
+                component: () => import("../views/mgt/upms/UserGroupOperate.vue")
             }, {
                 path: "/org/page",
                 meta: {
                     title: '组织管理'
                 },
-                component: () => import("../views/mgt/power/OrgList.vue")
+                component: () => import("../views/mgt/upms/OrgList.vue")
             }, {
                 path: "/org/operate",
                 meta: {
                     title: '组织操作'
                 },
-                component: () => import("../views/mgt/power/OrgOperate.vue")
+                component: () => import("../views/mgt/upms/OrgOperate.vue")
             }, {
                 path: "/org/department",
                 meta: {
                     title: '组织部门'
                 },
-                component: () => import("../views/mgt/power/OrgDepartment.vue")
+                component: () => import("../views/mgt/upms/OrgDepartment.vue")
             }, {
                 path: "/region/list",
                 meta: {
                     title: '省市区管理'
                 },
-                component: () => import("../views/setup/RegionList.vue")
-            }, {
-                path: "/oss/config/page",
-                meta: {
-                    title: '对象存储配置'
-                },
-                component: () => import("../views/setup/OssConfigList.vue")
-            }, {
-                path: "/oss/config/operate",
-                meta: {
-                    title: '对象存储操作'
-                },
-                component: () => import("../views/setup/OssConfigOperate.vue")
+                component: () => import("../views/mgt/system/RegionList.vue")
             }, {
                 path: "/oss/tpl/page",
                 meta: {
                     title: '对象存储模板配置'
                 },
-                component: () => import("../views/setup/OssTplList.vue")
+                component: () => import("../views/integr/OssTplList.vue")
             }, {
                 path: "/oss/tpl/operate",
                 meta: {
                     title: '对象存储模板配置操作'
                 },
-                component: () => import("../views/setup/OssTplOperate.vue")
-            }, {
-                path: "/sms/config/page",
-                meta: {
-                    title: '短信配置'
-                },
-                component: () => import("../views/setup/SmsConfigList.vue")
-            }, {
-                path: "/sms/config/operate",
-                meta: {
-                    title: '短信配置操作'
-                },
-                component: () => import("../views/setup/SmsConfigOperate.vue")
+                component: () => import("../views/integr/OssTplOperate.vue")
             }, {
                 path: "/sms/tpl/page",
                 meta: {
                     title: '短信模板配置'
                 },
-                component: () => import("../views/setup/SmsTplList.vue")
+                component: () => import("../views/integr/SmsTplList.vue")
             }, {
                 path: "/sms/tpl/operate",
                 meta: {
                     title: '短信模板配置操作'
                 },
-                component: () => import("../views/setup/SmsTplOperate.vue")
-            }, {
-                path: "/vod/config/page",
-                meta: {
-                    title: '视频点播配置'
-                },
-                component: () => import("../views/setup/VodConfigList.vue")
-            }, {
-                path: "/vod/config/operate",
-                meta: {
-                    title: '视频点播配置操作'
-                },
-                component: () => import("../views/setup/VodConfigOperate.vue")
-            }, {
-                path: "/wechat/config/ma/page",
-                meta: {
-                    title: '微信小程序配置'
-                },
-                component: () => import("../views/setup/WechatConfigMaList.vue")
-            }, {
-                path: "/wechat/config/ma/operate",
-                meta: {
-                    title: '微信小程序配置操作'
-                },
-                component: () => import("../views/setup/WechatConfigMaOperate.vue")
-            }, {
-                path: "/wechat/config/mp/page",
-                meta: {
-                    title: '微信公众号配置'
-                },
-                component: () => import("../views/setup/WechatConfigMpList.vue")
-            }, {
-                path: "/wechat/config/mp/operate",
-                meta: {
-                    title: '微信公众号配置操作'
-                },
-                component: () => import("../views/setup/WechatConfigMpOperate.vue")
-            }, {
-                path: "/mail/config/page",
-                meta: {
-                    title: '邮箱配置'
-                },
-                component: () => import("../views/setup/MailConfigList.vue")
-            }, {
-                path: "/mail/config/operate",
-                meta: {
-                    title: '邮箱配置操作'
-                },
-                component: () => import("../views/setup/MailConfigOperate.vue")
+                component: () => import("../views/integr/SmsTplOperate.vue")
             }, {
                 path: "/flow/category/page",
                 meta: {
@@ -419,13 +323,13 @@ const routes = [
                 meta: {
                     title: '邮箱模板配置'
                 },
-                component: () => import("../views/setup/MailTplList.vue")
+                component: () => import("../views/integr/MailTplList.vue")
             }, {
                 path: "/mail/tpl/operate",
                 meta: {
                     title: '邮箱模板配置操作'
                 },
-                component: () => import("../views/setup/MailTplOperate.vue")
+                component: () => import("../views/integr/MailTplOperate.vue")
             }, {
                 path: "/gateway/log/page",
                 meta: {

@@ -1,16 +1,6 @@
 <template>
   <div class="container">
     <el-form ref="form" :model="form" :rules="rules" label-width="210px">
-      <el-form-item label="邮箱配置" prop="code">
-        <el-select v-model="form.code" placeholder="请填写邮箱配置" clearable>
-          <el-option
-              v-for="item in mailConfigList"
-              :key="item.id"
-              :label="item.name"
-              :value="item.code"
-          ></el-option>
-        </el-select>
-      </el-form-item>
       <el-form-item label="邮箱模板" prop="tplId">
         <el-select v-model="form.tplId" placeholder="请填写邮箱模板" clearable @change="handleMailTplChange">
           <el-option
@@ -147,9 +137,8 @@
   </div>
 </template>
 <script>
-import {mailSendApi} from "../../api/setup/mail";
-import {mailConfigListEnabledApi} from "../../api/setup/mailConfig";
-import {mailTplListEnabledApi} from "../../api/setup/mailTpl";
+import {mailSendApi} from "../../api/integr/mail";
+import {mailTplListEnabledApi} from "../../api/integr/mailTpl";
 import {deepCopy} from "@/utils";
 
 const obj = {
@@ -177,7 +166,6 @@ export default {
     };
     return {
       form: deepCopy(obj),
-      mailConfigList: [],
       mailTplList: [],
       rules: {
         code: [
@@ -205,15 +193,9 @@ export default {
     };
   },
   created() {
-    this.getMailConfigList();
     this.getMailTplList();
   },
   methods: {
-    getMailConfigList() {
-      mailConfigListEnabledApi().then((res) => {
-        this.mailConfigList = res?.bizData;
-      });
-    },
     getMailTplList() {
       mailTplListEnabledApi().then((res) => {
         this.mailTplList = res?.bizData;

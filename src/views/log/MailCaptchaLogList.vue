@@ -29,7 +29,11 @@
       >
         <el-table-column prop="mail" label="邮箱"></el-table-column>
         <el-table-column prop="captcha" label="验证码"></el-table-column>
-        <el-table-column prop="expireTime" label="过期时间"></el-table-column>
+        <el-table-column label="过期时间">
+          <template #default="scope">
+            {{ $dateFormat.formatTime(scope.row.expireTime) }}
+          </template>
+        </el-table-column>
         <el-table-column label="是否使用" align="center">
           <template #default="scope">
             <el-tag
@@ -91,7 +95,7 @@
           <div v-text="form.captcha"></div>
         </el-form-item>
         <el-form-item label="过期时间：">
-          <div v-text="form.expireTime"></div>
+          <div v-text="$dateFormat.formatTime(form.expireTime)"></div>
         </el-form-item>
         <el-form-item label="是否使用：">
           <div>{{ $enum.getMapValue("yesNo", form.used).name }}</div>
@@ -117,6 +121,7 @@
 
 <script>
 import {mailCaptchaLogDetailApi, mailCaptchaLogPageApi} from "../../api/log/mailCaptchaLog";
+import {deepCopy} from "@/utils";
 
 export default {
   data() {

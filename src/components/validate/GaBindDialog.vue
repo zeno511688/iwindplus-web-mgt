@@ -42,7 +42,7 @@
 import {
   userGetGaQrcodeApi,
   userEditGaBindFlagApi
-} from '@/api/mgt/power/user';
+} from '@/api/mgt/upms/user';
 
 export default {
   data() {

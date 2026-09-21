@@ -3,7 +3,7 @@
  * 对外唯一入口：refreshAccessToken()
  */
 import store from '@/store';
-import {getAccessTokenByRefreshToken} from '@/api/mgt/power/auth';
+import {getAccessTokenByRefreshToken} from '@/api/mgt/upms/auth';
 import {resetLogin} from '@/utils/index';
 
 /* ========== 常量 ========== */

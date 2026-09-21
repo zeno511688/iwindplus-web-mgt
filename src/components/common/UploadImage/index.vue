@@ -51,7 +51,7 @@
 
 <script>
 import DialogCutter from "./DialogCropper.vue";
-import {ossUploadFileApi} from "@/api/setup/oss";
+import {ossUploadFileApi} from "@/api/integr/oss";
 
 export default {
   name: "UploadImage",
@@ -93,14 +93,6 @@ export default {
     file: {
       type: String,
       default: "file",
-    },
-    data: {
-      type: Object,
-      default: () => ({
-        tplCode: "",
-        prefix: "pic",
-        renamed: null,
-      }),
     },
     cropperWidth: {
       type: String,
@@ -160,10 +152,8 @@ export default {
     },
     upload(file) {
       const formData = new FormData();
+      formData.append("relativePath", file.name);
       formData.append(this.file, file);
-      Object.keys(this.data).forEach(key => {
-        formData.append(key, this.data[key]);
-      });
       return ossUploadFileApi(formData);
     },
     uploadFile(file) {

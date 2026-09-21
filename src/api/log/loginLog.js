@@ -15,13 +15,13 @@ import request from '@/api/request';
 };
 
 /**
- * 分页
+ * 分页（search after方式）
  * @param {*} query 参数
  * @returns 返回Promise对象
  */
-export const loginLogPageApi = query => {
+export const loginLogPageByAfterApi = query => {
     return request({
-        url: '/admin/log/login/log/page',
+        url: '/admin/log/login/log/pageByAfter',
         method: 'get',
         params: query,
         isLoading: true

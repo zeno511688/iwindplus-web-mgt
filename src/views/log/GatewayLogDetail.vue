@@ -4,6 +4,9 @@
       <el-form-item label="手机：">
         <div v-text="form.mobile"></div>
       </el-form-item>
+      <el-form-item label="请求唯一标识：">
+        <div v-text="form.requestId"></div>
+      </el-form-item>
       <el-form-item label="跟踪号：">
         <div v-text="form.bizTraceId"></div>
       </el-form-item>
@@ -13,8 +16,23 @@
       <el-form-item label="系统名称：">
         <div v-text="form.osName"></div>
       </el-form-item>
-      <el-form-item label="浏览器：">
+      <el-form-item label="系统版本：">
+        <div v-text="form.osVersion"></div>
+      </el-form-item>
+      <el-form-item label="浏览器名称：">
         <div v-text="form.browserName"></div>
+      </el-form-item>
+      <el-form-item label="浏览器版本：">
+        <div v-text="form.browserVersion"></div>
+      </el-form-item>
+      <el-form-item label="设备号：">
+        <div v-text="form.deviceNumber"></div>
+      </el-form-item>
+      <el-form-item label="设备版本：">
+        <div v-text="form.deviceVersion"></div>
+      </el-form-item>
+      <el-form-item label="设备指纹：">
+        <div v-text="form.deviceFingerprint"></div>
       </el-form-item>
       <el-form-item label="访问实例：">
         <div v-text="form.targetServer"></div>

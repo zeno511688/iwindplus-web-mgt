@@ -33,8 +33,7 @@
 
 <script>
 
-const mailTplCode = process.env.VUE_APP_MAIL_TPL_CODE;
-import {mailSendCaptchaByUserIdApi} from "@/api/setup/mail";
+import {mailSendCaptchaByUserIdApi} from "@/api/integr/mail";
 
 export default {
   data() {
@@ -78,9 +77,7 @@ export default {
      * 发送验证码
      */
     sendCaptcha() {
-      mailSendCaptchaByUserIdApi({
-        tplCode: mailTplCode,
-      })
+      mailSendCaptchaByUserIdApi()
 
       this.isCounting = true;
       this.countdown = 60;

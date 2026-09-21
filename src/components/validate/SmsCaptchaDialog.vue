@@ -33,9 +33,7 @@
 
 <script>
 
-import {smsSendCaptchaByUserIdApi} from "@/api/setup/sms";
-
-const smsTplCode = process.env.VUE_APP_SMS_TPL_CODE;
+import {smsSendCaptchaByUserIdApi} from "@/api/integr/sms";
 
 export default {
   data() {
@@ -79,9 +77,7 @@ export default {
      * 发送验证码
      */
     sendCaptcha() {
-      smsSendCaptchaByUserIdApi({
-        tplCode: smsTplCode,
-      })
+      smsSendCaptchaByUserIdApi()
 
       this.isCounting = true;
       this.countdown = 60;

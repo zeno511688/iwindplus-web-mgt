@@ -98,7 +98,7 @@ import {wsSendMsgApi} from "../../api/im/wsMsg";
 
 import {
   userListByConditionApi,
-} from "../../api/mgt/power/user";
+} from "../../api/mgt/upms/user";
 import {chatGroupListByOrgIdApi} from "../../api/im/chatGroup";
 
 const obj = {
