@@ -135,6 +135,16 @@
                 />
               </el-select>
             </el-form-item>
+            <el-form-item label="新功能过期时间" prop="newFeatureExpireTime">
+              <el-date-picker
+                  v-model="form.newFeatureExpireTime"
+                  type="datetime"
+                  placeholder="选择日期时间"
+                  clearable
+                  size="small"
+                  format="YYYY-MM-DD HH:mm:ss"
+              />
+            </el-form-item>
             <el-form-item label="是否隐藏" prop="hideFlag">
               <el-switch v-model="form.hideFlag" active-color="#13ce66"/>
             </el-form-item>
@@ -182,7 +192,8 @@ const rawObj = {
   remark: '',
   parentId: null,
   systemId: null,
-  hideFlag: false
+  hideFlag: false,
+  newFeatureExpireTime: null
 }
 
 export default {

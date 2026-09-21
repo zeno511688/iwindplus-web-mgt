@@ -165,6 +165,7 @@
               <template #title>
                 <i :class="item.iconStyle"></i>
                 <span>{{ item.name }}</span>
+                <el-tag v-if="item.newFeature" size="mini" type="danger" effect="dark" class="new-tag">新</el-tag>
               </template>
               <template v-for="subItem in item.children">
                 <el-submenu
@@ -172,17 +173,17 @@
                     :index="subItem.routeUrl"
                     :key="subItem.id"
                 >
-                  <template #title>{{ subItem.name }}</template>
+                  <template #title>{{ subItem.name }}<el-tag v-if="subItem.newFeature" size="mini" type="danger" effect="dark" class="new-tag">新</el-tag></template>
                   <el-menu-item
                       v-for="(threeItem, i) in subItem.children"
                       :key="i"
                       :index="threeItem.id"
-                  >{{ threeItem.name }}
+                  >{{ threeItem.name }}<el-tag v-if="threeItem.newFeature" size="mini" type="danger" effect="dark" class="new-tag">新</el-tag>
                   </el-menu-item>
                 </el-submenu>
                 <el-menu-item v-else :index="subItem.routeUrl" :key="subItem.id">{{
                     subItem.name
-                  }}
+                  }}<el-tag v-if="subItem.newFeature" size="mini" type="danger" effect="dark" class="new-tag">新</el-tag>
                 </el-menu-item>
               </template>
             </el-submenu>
@@ -190,7 +191,7 @@
           <template v-else>
             <el-menu-item :index="item.routeUrl" :key="item.id">
               <i :class="item.iconStyle"></i>
-              <template #title>{{ item.name }}</template>
+              <template #title>{{ item.name }}<el-tag v-if="item.newFeature" size="mini" type="danger" effect="dark" class="new-tag">新</el-tag></template>
             </el-menu-item>
           </template>
         </template>
@@ -606,5 +607,9 @@ export default {
 
 .sidebar > ul {
   height: 100%;
+}
+
+.new-tag {
+  margin-left: 6px;
 }
 </style>
