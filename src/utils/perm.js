@@ -7,8 +7,8 @@ export const hasPerm = function (code) {
         const userInfo = store.state.userInfo;
 
         const resultList = [];
-        if (userInfo && userInfo.buttonPermissions && userInfo.buttonPermissions.length > 0) {
-            userInfo.buttonPermissions.forEach((item) => {
+        if (userInfo && userInfo.resourcePermissions && userInfo.resourcePermissions.length > 0) {
+            userInfo.resourcePermissions.forEach((item) => {
                 resultList.push(item.code);
             });
             return resultList.includes(code);

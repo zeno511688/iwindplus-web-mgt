@@ -53,21 +53,6 @@
                 ></el-option>
               </el-select>
             </el-form-item>
-            <el-form-item label="类型：" prop="resourceType">
-              <el-select
-                  v-model="query.resourceType"
-                  placeholder="请填写类型"
-                  clearable
-                  filterable
-              >
-                <el-option
-                    v-for="item in $enum.getMapItems('resourceType')"
-                    :key="item.value"
-                    :label="item.name"
-                    :value="item.value"
-                ></el-option>
-              </el-select>
-            </el-form-item>
             <el-form-item label="名称：" prop="name">
               <el-input
                   v-model="query.name"
@@ -129,22 +114,11 @@
             ></el-table-column>
             <el-table-column prop="name" label="名称"></el-table-column>
             <el-table-column prop="code" label="编码"></el-table-column>
-            <el-table-column label="类型" align="center">
+            <el-table-column label="API路径">
               <template #default="scope">
-                <el-tag
-                    :type="
-                scope.row.resourceType === 'BUTTON'
-                  ? 'success'
-                  : scope.row.resourceType === 'API'
-                  ? 'danger'
-                  : 'info'
-              "
-                >{{ $enum.getMapValue("resourceType", scope.row.resourceType).name }}
-                </el-tag>
+                <div v-for="(url, index) in scope.row.apiUrls" :key="index">{{ url }}</div>
               </template>
             </el-table-column>
-            <el-table-column prop="requestMethod" label="请求方式"></el-table-column>
-            <el-table-column prop="apiUrl" label="API路径"></el-table-column>
             <el-table-column label="状态" align="center">
               <template #default="scope">
                 <el-tag
@@ -221,22 +195,6 @@
       <el-form ref="form" :model="form" :rules="rules" label-width="90px">
         <el-input v-if="visible" v-model="form.menuId"/>
 
-        <el-form-item label="类型" prop="resourceType">
-          <el-select
-              v-model="form.resourceType"
-              size="small"
-              placeholder="请填写类型"
-              clearable
-              filterable
-          >
-            <el-option
-                v-for="item in $enum.getMapItems('resourceType')"
-                :key="item.value"
-                :label="item.name"
-                :value="item.value"
-            />
-          </el-select>
-        </el-form-item>
         <el-form-item label="名称" prop="name">
           <el-input
               size="small"
@@ -248,7 +206,6 @@
         <el-form-item
             label="编码"
             prop="code"
-            v-if="form.resourceType === 'BUTTON'"
         >
           <el-input
               size="small"
@@ -257,21 +214,25 @@
               clearable
           />
         </el-form-item>
-        <el-form-item label="请求方式" prop="requestMethod">
+        <el-form-item label="API路径" prop="apiUrls">
           <el-input
+              v-model="apiUrlInput"
+              placeholder="请输入API路径，按回车添加"
               size="small"
-              v-model="form.requestMethod"
-              placeholder="请输入请求方式"
               clearable
+              @keyup.enter="addApiUrl"
           />
-        </el-form-item>
-        <el-form-item label="API路径" prop="apiUrl">
-          <el-input
-              size="small"
-              v-model="form.apiUrl"
-              placeholder="请输入API路径"
-              clearable
-          />
+          <div v-if="form.apiUrls && form.apiUrls.length" style="margin-top: 4px;">
+            <el-tag
+                v-for="(url, index) in form.apiUrls"
+                :key="index"
+                closable
+                :disable-transitions="false"
+                @close="removeApiUrl(index)"
+                style="margin-right: 4px; margin-bottom: 4px;"
+            >{{ url }}
+            </el-tag>
+          </div>
         </el-form-item>
         <el-form-item label="排序" prop="seq">
           <el-input-number
@@ -335,11 +296,9 @@ import {deepCopy, createObjectBase} from "@/utils";
 
 const obj = {
   id: "",
-  resourceType: null,
   code: "",
   name: "",
-  requestMethod: "",
-  apiUrl: "",
+  apiUrls: [],
   seq: "",
   status: "",
   remark: "",
@@ -362,11 +321,11 @@ export default {
         size: 10,
         menuId: null,
         status: null,
-        resourceType: null,
         name: null,
         code: null,
       },
       form: deepCopy(obj),
+      apiUrlInput: "",
       systemList: [],
       menuList: [],
       systemId: null,
@@ -384,14 +343,6 @@ export default {
           {required: true, message: "请填写编码", trigger: "change"},
           {max: 50, message: "长度不能超过50个字符", trigger: "change"},
         ],
-        resourceType: [
-          {required: true, message: "请填写类型", trigger: "change"},
-          {max: 10, message: "长度不能超过10个字符", trigger: "change"},
-        ],
-        requestMethod: [
-          {required: true, message: "请填写请求方式", trigger: "change"},
-          {max: 10, message: "长度不能超过10个字符", trigger: "change"},
-        ],
         apiUrl: [
           {required: true, message: "请填写API路径", trigger: "change"},
           {max: 99, message: "长度不能超过99个字符", trigger: "change"},
@@ -406,6 +357,16 @@ export default {
     this.listSystem();
   },
   methods: {
+    addApiUrl() {
+      const val = this.apiUrlInput.trim();
+      if (val && !this.form.apiUrls.includes(val)) {
+        this.form.apiUrls.push(val);
+      }
+      this.apiUrlInput = "";
+    },
+    removeApiUrl(index) {
+      this.form.apiUrls.splice(index, 1);
+    },
     listSystem() {
       systemListEnabledApi().then((res) => {
         this.systemList = res?.bizData;

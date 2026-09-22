@@ -2,7 +2,7 @@
   <div class="container">
     <el-row :gutter="50">
       <!-- 左侧树 -->
-      <el-col :span="9">
+      <el-col :span="7">
         <div class="hd">
           <h4 class="title">菜单列表</h4>
           <el-button
@@ -65,7 +65,7 @@
       </el-col>
 
       <!-- 右侧表单 -->
-      <el-col :span="15">
+      <el-col :span="17">
         <div class="hd">
           <h4 class="title">{{ operateTitle }}</h4>
         </div>
@@ -96,6 +96,26 @@
                   clearable
                   size="small"
               />
+            </el-form-item>
+            <el-form-item label="API路径" prop="apiUrls">
+              <el-input
+                  v-model="apiUrlInput"
+                  placeholder="请输入API路径，按回车添加"
+                  size="small"
+                  clearable
+                  @keyup.enter="addApiUrl"
+              />
+              <div v-if="form.apiUrls && form.apiUrls.length" style="margin-top: 4px;">
+                <el-tag
+                    v-for="(url, index) in form.apiUrls"
+                    :key="index"
+                    closable
+                    :disable-transitions="false"
+                    @close="removeApiUrl(index)"
+                    style="margin-right: 4px; margin-bottom: 4px;"
+                >{{ url }}
+                </el-tag>
+              </div>
             </el-form-item>
             <el-form-item label="图标图片" prop="iconUrl">
               <upload-image
@@ -184,6 +204,7 @@ const rawObj = {
   id: '',
   name: '',
   routeUrl: '',
+  apiUrls: [],
   iconUrl: '',
   iconStyle: '',
   code: '',
@@ -208,6 +229,7 @@ export default {
         label: 'name'
       },
       form: deepCopy(rawObj),
+      apiUrlInput: "",
       systemList: [],
       menuList: [],
       systemId: null,
@@ -236,6 +258,16 @@ export default {
     this.listSystem()
   },
   methods: {
+    addApiUrl() {
+      const val = this.apiUrlInput.trim();
+      if (val && !this.form.apiUrls.includes(val)) {
+        this.form.apiUrls.push(val);
+      }
+      this.apiUrlInput = "";
+    },
+    removeApiUrl(index) {
+      this.form.apiUrls.splice(index, 1);
+    },
     /* 查询系统列表 */
     async listSystem() {
       const res = await systemListEnabledApi()
@@ -367,6 +399,7 @@ export default {
 }
 
 .form-box {
-  width: 400px;
+  width: 100%;
+  max-width: 600px;
 }
 </style>

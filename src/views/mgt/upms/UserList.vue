@@ -165,8 +165,7 @@
                 type="text"
                 @click="handleUserExtendYubikey(scope.row.id)"
             >yubikey配置
-            </el-button
-            >
+            </el-button>
 
             <el-button
                 type="text"

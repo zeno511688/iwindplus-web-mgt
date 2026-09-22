@@ -92,13 +92,6 @@ const ENUM = new Map([
         ]
     ],
     [
-        'resourceType',
-        [
-            {name: '按钮', value: 'BUTTON'},
-            {name: 'API', value: 'API'},
-        ]
-    ],
-    [
         'bindType',
         [
             {name: '微信公众号', value: 'MP'},
